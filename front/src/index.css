@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: Arial, Helvetica, sans-serif;
+
+  /* Paleta de marca — azul, sobria, alto contraste */
+  --color-seashell: #eef3fa;   /* fondo de página */
+  --color-wheat: #e1ebfa;      /* acento suave (badges) */
+  --color-powder: #d6e1ec;     /* bordes y divisores */
+  --color-french: #2b57b0;     /* acción primaria */
+  --color-french-dark: #1e3f86; /* hover/active de primary */
+  --color-midnight: #142545;   /* barra de encabezado (fija en ambos temas) */
+  --color-heading: #1e3a66;    /* títulos y texto sobre el fondo de página */
+
+  --color-white: #ffffff;      /* tarjetas y formularios (superficie) */
+  --color-black: #000000;      /* overlays de modal */
+
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #47586e;
+  --color-neutral-700: #33455c;
+  --color-neutral-800: #1e293b;
+
+  /* Texto fijo para usarse sobre la barra oscura (no invierte con el tema) */
+  --color-frost: #f4f8ff;
+  --color-frost-muted: #b9cbe8;
+
+  /* Colores semánticos dedicados a los estados de captura */
+  --color-ok-bg: #e7f4e5;
+  --color-ok-text: #2e6b2e;
+  --color-ng-bg: #fceaea;
+  --color-ng-text: #b23b3b;
+  --color-na-bg: #e9eff6;
+  --color-na-text: #57697f;
+
+  --radius-card: 12px;
+}
+
+/* Modo oscuro: se sobreescriben las mismas variables, por lo que todas las
+   clases (bg-seashell, text-neutral-800, bg-white, etc.) se adaptan solas. */
+.dark {
+  --color-seashell: #0a1220;
+  --color-wheat: #1c2e4d;
+  --color-powder: #29394f;
+  --color-french: #6396f2;
+  --color-french-dark: #82aefa;
+  --color-heading: #9cc0f5;
+
+  --color-white: #131f33;
+
+  --color-neutral-500: #8593a8;
+  --color-neutral-600: #b7c6da;
+  --color-neutral-700: #c9d5e4;
+  --color-neutral-800: #e7edf6;
+
+  --color-ok-bg: #173622;
+  --color-ok-text: #7fdb92;
+  --color-ng-bg: #3a1c1c;
+  --color-ng-text: #f1a3a3;
+  --color-na-bg: #1b2738;
+  --color-na-text: #a6b6c9;
+
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-seashell);
+  color: var(--color-neutral-800);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+@layer components {
+  .ipqc-input {
+    @apply font-sans text-sm px-3 py-2.5 border border-powder rounded-lg bg-white text-neutral-800 w-full;
+    @apply focus:outline-none focus:ring-2 focus:ring-french/30 focus:border-french;
+    @apply placeholder:text-neutral-500/70;
+  }
+
+  .ipqc-input-upper {
+    text-transform: uppercase;
+  }
+
+  .ipqc-btn-primary {
+    @apply font-sans font-bold text-sm px-5 py-2.5 rounded-lg bg-french text-frost;
+    @apply hover:bg-french-dark disabled:opacity-60 disabled:cursor-not-allowed;
+    @apply cursor-pointer transition-colors;
+  }
+
+  .ipqc-btn-secondary {
+    @apply font-sans text-sm px-5 py-2.5 rounded-lg border border-powder bg-transparent text-heading;
+    @apply hover:bg-seashell disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer transition-colors;
+  }
+
+  .ipqc-btn-danger {
+    @apply font-sans text-sm px-5 py-2.5 rounded-lg border border-ng-text/50 bg-transparent text-ng-text;
+    @apply hover:bg-ng-bg disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer transition-colors;
+  }
+
+  /* Botón usado sobre la barra de encabezado (fondo oscuro fijo) */
+  .ipqc-btn-onbar {
+    @apply font-sans text-sm px-4 py-2 rounded-lg border border-white/25 bg-white/5 text-frost;
+    @apply hover:bg-white/15 cursor-pointer transition-colors;
+  }
+
+  .ipqc-badge {
+    @apply inline-block font-sans font-bold text-[11px] px-3 py-1 rounded-full;
+  }
+
+  .ipqc-card {
+    @apply bg-white border border-powder rounded-card;
+  }
+}
